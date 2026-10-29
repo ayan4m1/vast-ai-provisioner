@@ -34,6 +34,8 @@ OR
 npx vast-ai-provisioner -h
 ```
 
+Run `cp .env.default .env` in this directory, then edit `.env` to set your Vast and Pastebin API keys.
+
 Template is an optional argument - if you do not provide it, the application will ask you which one you want to deploy.
 
 ### Gated models
