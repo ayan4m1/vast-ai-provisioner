@@ -27,7 +27,7 @@ export const searchOffers = async (
         verified: { eq: true },
         rentable: { eq: true },
         rented: { eq: false },
-        num_gpus: { eq: 1 },
+        num_gpus: { eq: options.numGpus ?? 1 },
         gpu_ram: { gte: (options.minVram ?? 16) * 1024 },
         inet_down: { gte: 1000 },
         direct_port_count: { lte: options.maxPorts },

@@ -69,5 +69,6 @@ export type ProvisionOptions = {
   maxHourlyCost: number;
   maxPorts: number;
   minVram: number;
+  numGpus: number;
   template?: string;
 };

@@ -26,6 +26,12 @@ try {
       16
     )
     .option(
+      '--num-gpus <num>',
+      'Number of GPUs on target instance',
+      (val) => parseInt(val, 10),
+      1
+    )
+    .option(
       '--max-hourly-cost <cost>',
       'Max. instance cost in $/hr',
       (val) => parseInt(val, 10),
