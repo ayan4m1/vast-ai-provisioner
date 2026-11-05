@@ -48,12 +48,12 @@ Offers are only shown if they have enough free disk for the template plus every 
 | --------------------------- | ------- | -------------------------------------------- |
 | `--min-vram <gb>`           | 16      | Min. per-GPU VRAM in GB                      |
 | `--num-gpus <num>`          | 1       | Number of GPUs on the instance               |
-| `--max-hourly-cost <cost>`  | 1       | Max. total cost in $/hr (decimals allowed)   |
+| `--max-hourly-cost <cost>`  | 1       | Max. total cost in $/hr                      |
 | `--max-ports <count>`       | 1000    | Max. number of ports on the machine          |
 | `--min-inet-down <mbps>`    | 1000    | Min. download bandwidth in Mbps              |
 | `--min-reliability <ratio>` | 0.95    | Min. host reliability, from 0 to 1           |
 | `--region <codes...>`       | any     | Only offers in these countries, e.g. `US CA` |
-| `--no-exclude-rtx50`        |         | Include RTX 50-series GPUs                   |
+| `--no-exclude-rtx50`        | unset   | Include RTX 50-series GPUs                   |
 
 ### Gated models
 
