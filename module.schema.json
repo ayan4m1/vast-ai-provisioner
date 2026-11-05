@@ -18,6 +18,11 @@
       "description": "Requires a Hugging Face token to download",
       "type": "boolean"
     },
+    "minVram": {
+      "description": "Minimum per-GPU VRAM in GB required by this module",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
     "template": {
       "description": "The template that this module is meant for",
       "type": "string",

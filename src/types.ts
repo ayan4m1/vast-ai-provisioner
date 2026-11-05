@@ -31,6 +31,7 @@ export type Module = {
   description: string;
   files: ModuleDependencies;
   gated?: boolean;
+  minVram?: number;
   name: string;
   template: string;
   fileSizes: Map<string, number>;
@@ -71,4 +72,9 @@ export type ProvisionOptions = {
   minVram: number;
   numGpus: number;
   template?: string;
+};
+
+export type OfferRequirements = {
+  diskGb: number;
+  minVramGb: number;
 };

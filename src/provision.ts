@@ -10,7 +10,11 @@ import {
 import { buildScript } from './script.js';
 import { readScript } from './catalog.js';
 import { uploadScript } from './api/pastebin.js';
-import { calculateDiskSize, calculateHourlyCosts } from './sizing.js';
+import {
+  calculateDiskSize,
+  calculateHourlyCosts,
+  calculateMinVram
+} from './sizing.js';
 import { CreateInstanceRequest, ProvisionOptions } from './types.js';
 import {
   chooseModules,
@@ -89,10 +93,14 @@ export const provision = async (options: ProvisionOptions): Promise<void> => {
   try {
     const template = await chooseTemplate(options);
     const { modules, hfToken } = await chooseModules(template);
-    const offers = await searchOffers(options);
-    const offer = await chooseOffer(options, offers);
 
     const diskSizeBytes = calculateDiskSize(template, modules);
+    const offers = await searchOffers(options, {
+      diskGb: diskSizeBytes / 1e9,
+      minVramGb: calculateMinVram(options, modules)
+    });
+    const offer = await chooseOffer(options, offers, diskSizeBytes);
+
     const confirmed = await confirmDeployment({
       template,
       modules,

@@ -2,6 +2,7 @@ import {
   CreateInstanceRequest,
   CreateInstanceResponse,
   Offer,
+  OfferRequirements,
   Offers,
   ProvisionOptions
 } from '../types.js';
@@ -17,7 +18,8 @@ export const getVastApiKey = (): string => {
 };
 
 export const searchOffers = async (
-  options: ProvisionOptions
+  options: ProvisionOptions,
+  { diskGb, minVramGb }: OfferRequirements
 ): Promise<Offer[]> => {
   const response = await fetch(`${baseApiUrl}/search/asks`, {
     method: 'PUT',
@@ -28,7 +30,8 @@ export const searchOffers = async (
         rentable: { eq: true },
         rented: { eq: false },
         num_gpus: { eq: options.numGpus ?? 1 },
-        gpu_ram: { gte: (options.minVram ?? 16) * 1024 },
+        gpu_ram: { gte: minVramGb * 1024 },
+        disk_space: { gte: diskGb },
         inet_down: { gte: 1000 },
         direct_port_count: { lte: options.maxPorts },
         limit: 25,
