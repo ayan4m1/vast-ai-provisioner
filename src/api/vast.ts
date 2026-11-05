@@ -32,8 +32,13 @@ export const searchOffers = async (
         num_gpus: { eq: options.numGpus ?? 1 },
         gpu_ram: { gte: minVramGb * 1024 },
         disk_space: { gte: diskGb },
-        inet_down: { gte: 1000 },
+        dph_total: { lte: options.maxHourlyCost },
+        inet_down: { gte: options.minInetDown },
+        reliability: { gte: options.minReliability },
         direct_port_count: { lte: options.maxPorts },
+        ...(options.region?.length && {
+          geolocation: { in: options.region.map((code) => code.toUpperCase()) }
+        }),
         limit: 25,
         order: [
           ['dph_total', 'asc'],
@@ -47,6 +52,13 @@ export const searchOffers = async (
     },
     redirect: 'follow'
   });
+
+  if (!response.ok) {
+    throw new Error(
+      `Offer search failed (HTTP ${response.status}): ${await response.text()}`
+    );
+  }
+
   const { offers } = (await response.json()) as unknown as Offers;
 
   return offers;

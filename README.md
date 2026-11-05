@@ -40,6 +40,21 @@ Run `cp .env.default .env` in this directory, then edit `.env` to set your Vast 
 
 Template is an optional argument - if you do not provide it, the application will ask you which one you want to deploy.
 
+### Offer filtering
+
+Offers are only shown if they have enough free disk for the template plus every selected module, and enough VRAM for the most demanding module. Modules can declare a `minVram` (in GB); if it is higher than `--min-vram`, the minimum is raised automatically. Listed prices include the cost of the calculated disk size.
+
+| Option                      | Default | Description                                  |
+| --------------------------- | ------- | -------------------------------------------- |
+| `--min-vram <gb>`           | 16      | Min. per-GPU VRAM in GB                      |
+| `--num-gpus <num>`          | 1       | Number of GPUs on the instance               |
+| `--max-hourly-cost <cost>`  | 1       | Max. total cost in $/hr (decimals allowed)   |
+| `--max-ports <count>`       | 1000    | Max. number of ports on the machine          |
+| `--min-inet-down <mbps>`    | 1000    | Min. download bandwidth in Mbps              |
+| `--min-reliability <ratio>` | 0.95    | Min. host reliability, from 0 to 1           |
+| `--region <codes...>`       | any     | Only offers in these countries, e.g. `US CA` |
+| `--no-exclude-rtx50`        |         | Include RTX 50-series GPUs                   |
+
 ### Gated models
 
 Some modules (e.g. Flux 3 Klein) download gated models from Hugging Face. Accept the model's license on huggingface.co first, then either set `HF_TOKEN` in your `.env` file or enter a token when prompted. The token is validated locally and passed to the instance as an environment variable; it is never written into the provisioning script.

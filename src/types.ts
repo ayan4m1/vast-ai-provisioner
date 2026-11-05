@@ -1,6 +1,7 @@
 export type Offer = {
   direct_port_count: number;
   disk_bw: number;
+  disk_space: number;
   dlperf_per_dphtotal: number;
   end_date: number;
   geolocation: string;
@@ -8,11 +9,14 @@ export type Offer = {
   gpu_ram: number;
   id: number;
   inet_down: number;
+  reliability: number;
   search: {
     gpuCostPerHour: number;
     diskHour: number;
     totalHour: number;
   };
+  // $/GB/month
+  storage_cost: number;
 };
 
 export type Offers = {
@@ -67,10 +71,14 @@ export type CreateInstanceResponse = {
 };
 
 export type ProvisionOptions = {
+  excludeRtx50: boolean;
   maxHourlyCost: number;
   maxPorts: number;
+  minInetDown: number;
+  minReliability: number;
   minVram: number;
   numGpus: number;
+  region?: string[];
   template?: string;
 };
 

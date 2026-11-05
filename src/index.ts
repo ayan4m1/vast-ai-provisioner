@@ -43,6 +43,23 @@ try {
       (val) => parseInt(val, 10),
       1000
     )
+    .option(
+      '--min-inet-down <mbps>',
+      'Min. download bandwidth in Mbps',
+      (val) => parseInt(val, 10),
+      1000
+    )
+    .option(
+      '--min-reliability <ratio>',
+      'Min. host reliability from 0 to 1',
+      (val) => parseFloat(val),
+      0.95
+    )
+    .option(
+      '--region <codes...>',
+      'Only show offers in these country codes (e.g. US CA)'
+    )
+    .option('--no-exclude-rtx50', 'Include RTX 50-series GPUs in offers')
     .action((template, opts) =>
       provision({
         template,
