@@ -24,7 +24,7 @@ Additionally, there are several modules available to add to the base ComfyUI ins
 
 - Node >=24
 - Vast.ai API key
-- Pastebin API key
+- Pastebin API key (if using custom modules)
 
 ## Usage
 
