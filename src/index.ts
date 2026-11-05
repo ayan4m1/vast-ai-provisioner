@@ -34,7 +34,7 @@ try {
     .option(
       '--max-hourly-cost <cost>',
       'Max. instance cost in $/hr',
-      (val) => parseInt(val, 10),
+      (val) => parseFloat(val),
       1
     )
     .option(
