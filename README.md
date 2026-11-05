@@ -8,16 +8,17 @@ This script will provision a [Vast.ai](https://vast.ai) instance with a specific
 Additionally, there are several modules available to add to the base ComfyUI install:
 
 - Animagine: Animagine XL 4.0, a best-in-class anime model
-- Flux Dev: Adds Flux 1.Dev and ControlNet
 - Flux 2 Dev: Adds Flux 2.Dev
+- Flux 3 Klein: Adds Flux 3 Klein, a state of the art multi-image to image model
+- Flux Dev: Adds Flux 1.Dev and ControlNet
 - Flux Kontext: Adds Flux Kontext for image editing
+- Ideogram 4: A newer image model with state of the art design and placement abilities
+- MOSS Image: A newer image model with state of the art design and placement abilities
 - Pixel Art: Adds Pixel Art LoRAs for SDXL
-- SDXL: Adds SDXL and ControlNet
+- SDXL: Stable Diffusion XL and ControlNet
 - Upscalers: A collection of high quality 2x and 4x upscalers
 - Utility Nodes: A set of Comfy nodes to make building workflows easier
 - WAN2.2 (5B or 14B): A powerful text-to-video or image-to-video model
-- Ideogram 4: A newer image model with state of the art design and placement abilities
-- Flux 3 Klein: Adds Flux 3 Klein, a state of the art multi-image to image model
 
 ## Requirements
 
