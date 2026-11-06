@@ -47,6 +47,8 @@ export type Template = {
   environment?: Record<string, string>;
   fileTypes: string[];
   hash?: string;
+  // template filename without extension, set when loaded
+  id?: string;
   name: string;
   runType?: RunType;
   script?: string;
@@ -59,6 +61,7 @@ export type CreateInstanceRequest = {
   disk: number;
   extra_env: Record<string, string>;
   image?: string;
+  label?: string;
   runtype?: RunType;
   target_state: 'running';
   template_hash_id?: string;
@@ -66,8 +69,44 @@ export type CreateInstanceRequest = {
 };
 
 export type CreateInstanceResponse = {
+  error?: string;
+  msg?: string;
   new_contract?: number;
   success: boolean;
+};
+
+export type PortMapping = {
+  HostIp: string;
+  HostPort: string;
+};
+
+export type Instance = {
+  actual_status: string | null;
+  cur_state: string;
+  dph_total: number;
+  geolocation?: string;
+  gpu_name: string;
+  id: number;
+  intended_status: string;
+  jupyter_token?: string;
+  label: string | null;
+  num_gpus: number;
+  ports?: Record<string, PortMapping[]>;
+  public_ipaddr?: string;
+  start_date?: number;
+  status_msg?: string | null;
+};
+
+export type ListOptions = {
+  all?: boolean;
+};
+
+export type StartOptions = {
+  wait: boolean;
+};
+
+export type DestroyOptions = {
+  yes?: boolean;
 };
 
 export type ProvisionOptions = {

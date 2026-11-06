@@ -8,16 +8,42 @@ try {
 
 import { program } from '@commander-js/extra-typings';
 
+import {
+  destroy,
+  listInstances,
+  parseInstanceId,
+  showStatus,
+  start,
+  stop
+} from './instances.js';
 import { getPackageInfo } from './package.js';
 import { provision } from './provision.js';
+
+/**
+ * Wraps a command action so errors are printed and set a failing exit code.
+ */
+const handleErrors =
+  <A extends unknown[]>(action: (...args: A) => Promise<void>) =>
+  async (...args: A): Promise<void> => {
+    try {
+      await action(...args);
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : error);
+      process.exitCode = 1;
+    }
+  };
 
 try {
   const { name, version, description } = await getPackageInfo();
 
-  await program
+  program
     .name(name ?? 'vast-ai-provisioner')
     .version(version ?? '0.1.0')
-    .description(description ?? '')
+    .description(description ?? '');
+
+  program
+    .command('deploy', { isDefault: true })
+    .description('Deploy a template to a new instance (default)')
     .argument('[template]', 'Specify template to deploy')
     .option(
       '--min-vram <gb>',
@@ -65,8 +91,41 @@ try {
         template,
         ...opts
       })
-    )
-    .parseAsync();
+    );
+
+  program
+    .command('list')
+    .description('List instances created by this tool')
+    .option('--all', 'Include instances not created by this tool')
+    .action(handleErrors((opts) => listInstances(opts)));
+
+  program
+    .command('status')
+    .description('Show the state and links of an instance')
+    .argument('<id>', 'Instance ID', parseInstanceId)
+    .action(handleErrors((id) => showStatus(id)));
+
+  program
+    .command('start')
+    .description('Start a stopped instance')
+    .argument('<id>', 'Instance ID', parseInstanceId)
+    .option('--no-wait', 'Do not wait for the instance to be running')
+    .action(handleErrors((id, opts) => start(id, opts)));
+
+  program
+    .command('stop')
+    .description('Stop a running instance')
+    .argument('<id>', 'Instance ID', parseInstanceId)
+    .action(handleErrors((id) => stop(id)));
+
+  program
+    .command('destroy')
+    .description('Destroy an instance and all of its data')
+    .argument('<id>', 'Instance ID', parseInstanceId)
+    .option('-y, --yes', 'Skip the confirmation prompt')
+    .action(handleErrors((id, opts) => destroy(id, opts)));
+
+  await program.parseAsync();
 } catch (error) {
   console.error(error);
   process.exit(1);

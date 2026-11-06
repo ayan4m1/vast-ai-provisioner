@@ -1,6 +1,7 @@
 import {
   CreateInstanceRequest,
   CreateInstanceResponse,
+  Instance,
   Offer,
   OfferRequirements,
   Offers,
@@ -8,6 +9,9 @@ import {
 } from '../types.js';
 
 const baseApiUrl = 'https://console.vast.ai/api/v0';
+
+// prefix for the label of every instance this tool creates
+export const instanceLabelPrefix = 'vast-ai-provisioner/';
 
 export const getVastApiKey = (): string => {
   if (!process.env.VAST_API_KEY) {
@@ -64,42 +68,76 @@ export const searchOffers = async (
   return offers;
 };
 
-export const createInstance = async (
-  offerId: number,
-  request: CreateInstanceRequest
-): Promise<CreateInstanceResponse> => {
-  const response = await fetch(`${baseApiUrl}/asks/${offerId}`, {
-    method: 'PUT',
+/**
+ * Sends an authenticated request to the Vast API, throwing on HTTP errors.
+ */
+const vastRequest = async <T>(
+  path: string,
+  init: RequestInit = {}
+): Promise<T> => {
+  const response = await fetch(`${baseApiUrl}${path}`, {
+    ...init,
     headers: {
       Authorization: `Bearer ${getVastApiKey()}`,
       Accept: 'application/json',
       'Content-Type': 'application/json'
-    },
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Vast API ${path} failed (HTTP ${response.status}): ${await response.text()}`
+    );
+  }
+
+  return (await response.json()) as unknown as T;
+};
+
+export const createInstance = (
+  offerId: number,
+  request: CreateInstanceRequest
+): Promise<CreateInstanceResponse> =>
+  vastRequest<CreateInstanceResponse>(`/asks/${offerId}`, {
+    method: 'PUT',
     body: JSON.stringify(request)
   });
 
-  return (await response.json()) as unknown as CreateInstanceResponse;
+export const getInstances = async (): Promise<Instance[]> => {
+  const { instances } = await vastRequest<{ instances: Instance[] }>(
+    '/instances/'
+  );
+
+  return instances;
 };
 
-export const stopInstance = async (instanceId: number): Promise<void> => {
-  await fetch(`${baseApiUrl}/instances/${instanceId}`, {
+export const getInstance = async (instanceId: number): Promise<Instance> => {
+  const { instances } = await vastRequest<{ instances: Instance | null }>(
+    `/instances/${instanceId}/`
+  );
+
+  if (!instances) {
+    throw new Error(`Instance ${instanceId} not found!`);
+  }
+
+  return instances;
+};
+
+const setInstanceState = async (
+  instanceId: number,
+  state: 'running' | 'stopped'
+): Promise<void> => {
+  await vastRequest(`/instances/${instanceId}`, {
     method: 'PUT',
-    headers: {
-      Authorization: `Bearer ${getVastApiKey()}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      state: 'stopped'
-    })
+    body: JSON.stringify({ state })
   });
 };
+
+export const startInstance = (instanceId: number): Promise<void> =>
+  setInstanceState(instanceId, 'running');
+
+export const stopInstance = (instanceId: number): Promise<void> =>
+  setInstanceState(instanceId, 'stopped');
 
 export const destroyInstance = async (instanceId: number): Promise<void> => {
-  await fetch(`${baseApiUrl}/instances/${instanceId}`, {
-    method: 'DELETE',
-    headers: {
-      Authorization: `Bearer ${getVastApiKey()}`,
-      'Content-Type': 'application/json'
-    }
-  });
+  await vastRequest(`/instances/${instanceId}`, { method: 'DELETE' });
 };

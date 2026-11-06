@@ -61,9 +61,13 @@ export const loadTemplate = async (name: string): Promise<Template> => {
     throw new Error(`Unable to find template at ${templatePath}!`);
   }
 
-  return JSON.parse(
+  const template = JSON.parse(
     await readFile(templatePath, 'utf-8')
   ) as unknown as Template;
+
+  template.id = fileName.replace(/\.json$/, '');
+
+  return template;
 };
 
 /**

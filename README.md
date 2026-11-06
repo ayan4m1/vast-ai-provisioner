@@ -56,6 +56,20 @@ Offers are only shown if they have enough free disk for the template plus every 
 | `--region <codes...>`       | any     | Only offers in these countries, e.g. `US CA` |
 | `--no-exclude-rtx50`        | unset   | Include RTX 50-series GPUs                   |
 
+### Managing instances
+
+After deploying, the tool waits until the instance is running, then prints its address and links (Instance Portal, ComfyUI, etc.). Press S to stop the instance, D to detach and leave it running, or Ctrl-C to destroy it. Detached or not, instances can be managed later from any terminal:
+
+| Command        | Description                                                    |
+| -------------- | -------------------------------------------------------------- |
+| `list [--all]` | List instances created by this tool (`--all` shows every one)  |
+| `status <id>`  | Show an instance's state, address and links                    |
+| `start <id>`   | Start a stopped instance and wait for it (`--no-wait` to skip) |
+| `stop <id>`    | Stop an instance (storage is still billed)                     |
+| `destroy <id>` | Destroy an instance and its data (`-y` skips the prompt)       |
+
+Instances are labeled `vast-ai-provisioner/<template>` so `list` can tell them apart from your other instances.
+
 ### Gated models
 
 Some modules (e.g. Flux 3 Klein) download gated models from Hugging Face. Accept the model's license on huggingface.co first, then either set `HF_TOKEN` in your `.env` file or enter a token when prompted. The token is validated locally and passed to the instance as an environment variable; it is never written into the provisioning script.
